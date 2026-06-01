@@ -191,12 +191,12 @@ const VideoShowcase = () => {
           {videoCategories.map((category) => (
             <div key={category.name}>
               <div className="flex items-center justify-between mb-6 flex-wrap gap-2">
-                <h4 className="font-display text-2xl md:text-3xl">{category.name}</h4>
+                <h4 className="font-display text-3xl md:text-3xl">{category.name}</h4>
                 <a
                   href={category.folderLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors font-body"
+                  className="inline-flex items-center gap-2 text-base text-muted-foreground hover:text-primary transition-colors font-body"
                 >
                   <FolderOpen className="w-4 h-4" />
                   View folder
@@ -230,12 +230,12 @@ const VideoShowcase = () => {
                         <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                           <div className="flex flex-col items-center gap-2 text-white">
                             <Play className="w-8 h-8" />
-                            <span className="font-body text-xs font-semibold">View</span>
+                            <span className="font-body text-sm font-semibold">View</span>
                           </div>
                         </div>
                       </div>
                       <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-3 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <p className="text-white font-body text-xs">{video.title}</p>
+                        <p className="text-white font-body text-sm">{video.title}</p>
                       </div>
                     </motion.div>
                   );
@@ -300,14 +300,14 @@ const VideoShowcase = () => {
                   </div>
                   <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent p-4 rounded-b-lg">
                     <div className="flex items-center justify-between gap-3">
-                      <p className="text-white font-body text-sm">
+                      <p className="text-white font-body text-base">
                         {videoFiles[selectedVideo].title}
                       </p>
                       <a
                         href={videoFiles[selectedVideo].driveLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-white hover:text-primary transition-colors text-xs whitespace-nowrap"
+                        className="inline-flex items-center gap-1 text-white hover:text-primary transition-colors text-sm whitespace-nowrap"
                         onClick={(e) => e.stopPropagation()}
                       >
                         Open in Drive
@@ -315,7 +315,7 @@ const VideoShowcase = () => {
                       </a>
                     </div>
                     {videoFiles.length > 1 && (
-                      <p className="text-white/70 text-xs mt-2 font-body">
+                      <p className="text-white/70 text-sm mt-2 font-body">
                         {selectedVideo + 1} of {videoFiles.length}
                       </p>
                     )}

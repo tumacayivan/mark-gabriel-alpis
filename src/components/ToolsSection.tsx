@@ -50,7 +50,7 @@ const tools = [
 const ToolsSection = () => {
   return (
     <section id="tools" className="section-padding bg-secondary/30">
-      <div className="max-w-6xl mx-auto">
+      <div className="w-full">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -58,7 +58,7 @@ const ToolsSection = () => {
           transition={{ duration: 0.6 }}
           className="mb-12"
         >
-          <h2 className="font-display text-5xl md:text-6xl mb-2">
+          <h2 className="font-display text-6xl md:text-7xl mb-2">
             <span className="text-primary">Tools</span>
           </h2>
           <div className="w-16 h-1 bg-primary mb-6" />
@@ -88,7 +88,7 @@ const ToolsSection = () => {
                   />
                 </div>
               </div>
-              <p className="text-xs md:text-sm text-muted-foreground text-center mt-3 font-body group-hover:text-foreground transition-colors">
+              <p className="text-sm md:text-base text-muted-foreground text-center mt-3 font-body group-hover:text-foreground transition-colors">
                 {tool.name}
               </p>
             </motion.div>

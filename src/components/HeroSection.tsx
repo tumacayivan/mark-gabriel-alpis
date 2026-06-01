@@ -25,7 +25,7 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.15 }}
-          className="text-primary font-body text-xs md:text-sm tracking-[0.3em] uppercase mb-4"
+          className="text-primary font-body text-sm md:text-base tracking-[0.3em] uppercase mb-4"
         >
           Video Editor / Graphic Designer / Web Designer / Virtual Assistant
         </motion.p>
@@ -60,13 +60,13 @@ const HeroSection = () => {
         >
           <a
             href="#portfolio"
-            className="px-8 py-3 bg-primary text-primary-foreground font-body font-semibold text-sm tracking-wider uppercase rounded hover:bg-primary/90 transition-colors text-center"
+            className="px-8 py-3 bg-primary text-primary-foreground font-body font-semibold text-base tracking-wider uppercase rounded hover:bg-primary/90 transition-colors text-center"
           >
             View Portfolio
           </a>
           <a
             href="#contact"
-            className="px-8 py-3 border border-foreground/30 text-foreground font-body font-semibold text-sm tracking-wider uppercase rounded hover:border-primary hover:text-primary transition-colors text-center"
+            className="px-8 py-3 border border-foreground/30 text-foreground font-body font-semibold text-base tracking-wider uppercase rounded hover:border-primary hover:text-primary transition-colors text-center"
           >
             Get in Touch
           </a>

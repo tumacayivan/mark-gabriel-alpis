@@ -16,14 +16,14 @@ const categories = [
 const PortfolioSection = () => {
   return (
     <section id="portfolio" className="section-padding bg-secondary/30">
-      <div className="max-w-6xl mx-auto">
+      <div className="w-full">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="font-display text-5xl md:text-6xl mb-2">Portfolio</h2>
+          <h2 className="font-display text-6xl md:text-7xl mb-2">Portfolio</h2>
           <div className="w-16 h-1 bg-primary mb-6" />
           <p className="text-muted-foreground max-w-2xl mb-12 font-body">
             Explore my complete body of work — from video edits and graphic design
@@ -52,14 +52,14 @@ const PortfolioSection = () => {
                   className="glass-card p-6 group hover:border-primary/50 transition-colors block"
                 >
                   <div className="flex items-start justify-between mb-2">
-                    <h3 className="font-display text-xl group-hover:text-primary transition-colors">
+                    <h3 className="font-display text-2xl group-hover:text-primary transition-colors">
                       {cat.title}
                     </h3>
                     {isGraphicDesign && (
                       <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
                     )}
                   </div>
-                  <p className="text-muted-foreground text-sm font-body leading-relaxed">
+                  <p className="text-muted-foreground text-base font-body leading-relaxed">
                     {cat.description}
                   </p>
                 </CardWrapper>
@@ -85,7 +85,7 @@ const PortfolioSection = () => {
             href="https://drive.google.com/drive/folders/1-K_ir1dY1wtNaT8qPPF4EMQVQxgMObGZ"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-8 py-3 bg-primary text-primary-foreground font-body font-semibold text-sm tracking-wider uppercase rounded hover:bg-primary/90 transition-colors"
+            className="inline-flex items-center gap-2 px-8 py-3 bg-primary text-primary-foreground font-body font-semibold text-base tracking-wider uppercase rounded hover:bg-primary/90 transition-colors"
           >
             View Full Portfolio on Google Drive
             <ExternalLink className="w-4 h-4" />

@@ -131,14 +131,14 @@ const GraphicsPortfolio = () => {
 
   return (
     <section className="min-h-screen bg-background text-foreground py-20">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h1 className="font-display text-5xl md:text-6xl mb-4">Graphics Portfolio</h1>
+          <h1 className="font-display text-6xl md:text-7xl mb-4">Graphics Portfolio</h1>
           <div className="w-24 h-1 bg-primary mx-auto mb-6" />
           <p className="text-muted-foreground max-w-2xl mx-auto font-body text-lg">
             A collection of branding, social media graphics, marketing materials, and visual storytelling projects.
@@ -187,7 +187,7 @@ const GraphicsPortfolio = () => {
           transition={{ duration: 0.6, delay: 0.4 }}
           className="mb-12"
         >
-          <h3 className="font-display text-2xl md:text-3xl mb-8 text-center">
+          <h3 className="font-display text-3xl md:text-3xl mb-8 text-center">
             Featured Graphics
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -217,7 +217,7 @@ const GraphicsPortfolio = () => {
                   <ZoomIn className="w-8 h-8 text-white" />
                 </div>
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <p className="text-white font-body text-sm">{image.alt}</p>
+                  <p className="text-white font-body text-base">{image.alt}</p>
                 </div>
               </motion.div>
             ))}
@@ -229,7 +229,7 @@ const GraphicsPortfolio = () => {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.8 }}
         >
-          <h3 className="font-display text-2xl md:text-3xl mb-8 text-center">
+          <h3 className="font-display text-3xl md:text-3xl mb-8 text-center">
             Portfolio Categories
           </h3>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -249,7 +249,7 @@ const GraphicsPortfolio = () => {
                   <h4 className="font-display text-lg mb-2 group-hover:text-primary transition-colors">
                     {category.title}
                   </h4>
-                  <p className="text-muted-foreground text-sm font-body">
+                  <p className="text-muted-foreground text-base font-body">
                     {category.description}
                   </p>
                 </motion.div>
@@ -319,7 +319,7 @@ const GraphicsPortfolio = () => {
                           href={graphicsImages[selectedImage].driveLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 text-white hover:text-primary transition-colors text-sm"
+                          className="inline-flex items-center gap-2 text-white hover:text-primary transition-colors text-base"
                           onClick={(e) => e.stopPropagation()}
                         >
                           Open in Google Drive
@@ -327,7 +327,7 @@ const GraphicsPortfolio = () => {
                         </a>
                       </div>
                       {graphicsImages.length > 1 && (
-                        <p className="text-white/70 text-xs mt-2 font-body">
+                        <p className="text-white/70 text-sm mt-2 font-body">
                           {selectedImage + 1} of {graphicsImages.length}
                         </p>
                       )}
@@ -345,7 +345,7 @@ const GraphicsPortfolio = () => {
           transition={{ duration: 0.6, delay: 0.8 }}
           className="mt-12 text-center"
         >
-          <p className="text-muted-foreground font-body text-sm">
+          <p className="text-muted-foreground font-body text-base">
             All graphics are available for viewing and download in the Google Drive folder above.
           </p>
         </motion.div>

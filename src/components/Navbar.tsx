@@ -28,8 +28,8 @@ const Navbar = () => {
         scrolled ? "bg-background/90 backdrop-blur-md border-b border-border/50" : ""
       }`}
     >
-      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="#" className="font-display text-2xl tracking-wider text-primary">
+      <div className="w-full px-6 py-4 flex items-center justify-between">
+        <a href="#" className="font-display text-3xl tracking-wider text-primary">
           MGA
         </a>
 
@@ -39,7 +39,7 @@ const Navbar = () => {
             <a
               key={link.label}
               href={link.href}
-              className="text-muted-foreground hover:text-primary text-sm font-body tracking-wider uppercase transition-colors"
+              className="text-muted-foreground hover:text-primary text-base font-body tracking-wider uppercase transition-colors"
             >
               {link.label}
             </a>
@@ -67,7 +67,7 @@ const Navbar = () => {
               key={link.label}
               href={link.href}
               onClick={() => setMenuOpen(false)}
-              className="block text-muted-foreground hover:text-primary text-sm font-body tracking-wider uppercase transition-colors"
+              className="block text-muted-foreground hover:text-primary text-base font-body tracking-wider uppercase transition-colors"
             >
               {link.label}
             </a>

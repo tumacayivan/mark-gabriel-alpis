@@ -64,14 +64,14 @@ const competencies = [
 
 const SkillsSection = () => {
   return (
-    <section id="skills" className="section-padding max-w-6xl mx-auto">
+    <section id="skills" className="section-padding w-full">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
       >
-        <h2 className="font-display text-5xl md:text-6xl mb-2">Skills & Softwares</h2>
+        <h2 className="font-display text-6xl md:text-7xl mb-2">Skills & Softwares</h2>
         <div className="w-16 h-1 bg-primary mb-12" />
       </motion.div>
 
@@ -88,13 +88,13 @@ const SkillsSection = () => {
               transition={{ duration: 0.5, delay: i * 0.1 }}
               className={`glass-card p-6 ${isAICategory ? "border-2 border-primary/50 bg-primary/5" : ""}`}
             >
-              <h3 className={`font-display text-xl mb-4 ${isAICategory ? "text-primary font-bold" : "text-primary"}`}>
+              <h3 className={`font-display text-2xl mb-4 ${isAICategory ? "text-primary font-bold" : "text-primary"}`}>
                 {category.title}
-                {isAICategory && <span className="ml-2 text-xs bg-primary text-primary-foreground px-2 py-1 rounded-full">HIGHLIGHTED</span>}
+                {isAICategory && <span className="ml-2 text-sm bg-primary text-primary-foreground px-2 py-1 rounded-full">HIGHLIGHTED</span>}
               </h3>
               <ul className="space-y-2">
                 {category.skills.map((skill) => (
-                  <li key={skill} className="text-muted-foreground text-sm font-body flex items-center gap-2">
+                  <li key={skill} className="text-muted-foreground text-base font-body flex items-center gap-2">
                     <span className={`w-1 h-1 rounded-full flex-shrink-0 ${isAICategory ? "bg-primary" : "bg-primary"}`} />
                     {skill}
                   </li>
@@ -114,10 +114,10 @@ const SkillsSection = () => {
           transition={{ duration: 0.5 }}
           className="glass-card p-6"
         >
-          <h3 className="font-display text-xl text-primary mb-4">Skills</h3>
+          <h3 className="font-display text-2xl text-primary mb-4">Skills</h3>
           <div className="flex flex-wrap gap-2">
             {skills.map((s) => (
-              <span key={s} className="px-3 py-1.5 text-xs font-body bg-secondary text-secondary-foreground rounded-full">
+              <span key={s} className="px-3 py-1.5 text-sm font-body bg-secondary text-secondary-foreground rounded-full">
                 {s}
               </span>
             ))}
@@ -131,10 +131,10 @@ const SkillsSection = () => {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="glass-card p-6"
         >
-          <h3 className="font-display text-xl text-primary mb-4">Key Competencies</h3>
+          <h3 className="font-display text-2xl text-primary mb-4">Key Competencies</h3>
           <div className="flex flex-wrap gap-2">
             {competencies.map((c) => (
-              <span key={c} className="px-3 py-1.5 text-xs font-body bg-secondary text-secondary-foreground rounded-full">
+              <span key={c} className="px-3 py-1.5 text-sm font-body bg-secondary text-secondary-foreground rounded-full">
                 {c}
               </span>
             ))}

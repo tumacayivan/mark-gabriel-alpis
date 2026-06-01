@@ -156,7 +156,7 @@ const GraphicsShowcase = () => {
             href={googleDriveLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors font-body text-sm"
+            className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors font-body text-base"
           >
             View all graphics on Google Drive
             <ExternalLink className="w-4 h-4" />
@@ -225,7 +225,7 @@ const GraphicsShowcase = () => {
                         href={graphicsImages[selectedImage].driveLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-white hover:text-primary transition-colors text-sm"
+                        className="inline-flex items-center gap-2 text-white hover:text-primary transition-colors text-base"
                         onClick={(e) => e.stopPropagation()}
                       >
                         Open in Google Drive
@@ -233,7 +233,7 @@ const GraphicsShowcase = () => {
                       </a>
                     </div>
                     {graphicsImages.length > 1 && (
-                      <p className="text-white/70 text-xs mt-2 font-body">
+                      <p className="text-white/70 text-sm mt-2 font-body">
                         {selectedImage + 1} of {graphicsImages.length}
                       </p>
                     )}

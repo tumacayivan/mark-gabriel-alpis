@@ -62,14 +62,14 @@ const experiences = [
 const ExperienceSection = () => {
   return (
     <section id="experience" className="section-padding bg-secondary/30">
-      <div className="max-w-6xl mx-auto">
+      <div className="w-full">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="font-display text-5xl md:text-6xl mb-2">Work Experience</h2>
+          <h2 className="font-display text-6xl md:text-7xl mb-2">Work Experience</h2>
           <div className="w-16 h-1 bg-primary mb-12" />
         </motion.div>
 
@@ -83,15 +83,15 @@ const ExperienceSection = () => {
               transition={{ duration: 0.5, delay: i * 0.1 }}
               className="grid md:grid-cols-[200px_1fr] gap-4 md:gap-8 py-8 border-b border-border/50 last:border-b-0"
             >
-              <p className="text-primary font-body text-sm tracking-wider">
+              <p className="text-primary font-body text-base tracking-wider">
                 {exp.period}
               </p>
               <div>
-                <h3 className="font-display text-2xl mb-1">{exp.title}</h3>
-                <p className="text-muted-foreground text-sm mb-3 font-body">
+                <h3 className="font-display text-3xl mb-1">{exp.title}</h3>
+                <p className="text-muted-foreground text-base mb-3 font-body">
                   {exp.company}
                 </p>
-                <p className="text-muted-foreground text-sm leading-relaxed font-body">
+                <p className="text-muted-foreground text-base leading-relaxed font-body">
                   {exp.description}
                 </p>
               </div>

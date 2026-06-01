@@ -15,14 +15,14 @@ const education = [
 
 const EducationSection = () => {
   return (
-    <section id="education" className="section-padding max-w-6xl mx-auto">
+    <section id="education" className="section-padding w-full">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
       >
-        <h2 className="font-display text-5xl md:text-6xl mb-2">Education</h2>
+        <h2 className="font-display text-6xl md:text-7xl mb-2">Education</h2>
         <div className="w-16 h-1 bg-primary mb-12" />
       </motion.div>
 
@@ -36,11 +36,11 @@ const EducationSection = () => {
             transition={{ duration: 0.5, delay: i * 0.1 }}
             className="glass-card p-6"
           >
-            <p className="text-primary text-xs uppercase tracking-widest mb-2 font-body">
+            <p className="text-primary text-sm uppercase tracking-widest mb-2 font-body">
               {edu.period}
             </p>
-            <h3 className="font-display text-2xl mb-1">{edu.school}</h3>
-            <p className="text-muted-foreground text-sm font-body">{edu.degree}</p>
+            <h3 className="font-display text-3xl mb-1">{edu.school}</h3>
+            <p className="text-muted-foreground text-base font-body">{edu.degree}</p>
           </motion.div>
         ))}
       </div>
