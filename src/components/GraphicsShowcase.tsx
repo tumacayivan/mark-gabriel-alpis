@@ -121,7 +121,7 @@ const GraphicsShowcase = () => {
         <p className="text-muted-foreground text-center mb-8 font-body max-w-2xl mx-auto">
           A selection of branding, social media graphics, marketing materials, and visual storytelling projects.
         </p>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {graphicsImages.map((image, index) => (
             <motion.div
               key={image.id}
