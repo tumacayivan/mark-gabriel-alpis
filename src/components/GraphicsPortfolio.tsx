@@ -5,6 +5,7 @@ import {
   Dialog,
   DialogContent,
 } from "@/components/ui/dialog";
+import PhoneFrame from "./PhoneFrame";
 
 const graphicsCategories = [
   {
@@ -190,21 +191,22 @@ const GraphicsPortfolio = () => {
           <h3 className="font-display text-3xl md:text-3xl mb-8 text-center">
             Featured Graphics
           </h3>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 md:gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8 items-start">
             {graphicsImages.map((image, index) => (
               <motion.div
                 key={image.id}
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.4, delay: 0.5 + index * 0.1 }}
-                className="group relative overflow-hidden rounded-lg glass-card cursor-pointer"
+                transition={{ duration: 0.4, delay: 0.5 + (index % 4) * 0.1 }}
+                className="group relative cursor-pointer transition-transform duration-300 hover:-translate-y-1.5"
+                style={{ marginTop: index % 2 === 1 ? "1.75rem" : 0 }}
                 onClick={() => setSelectedImage(index)}
               >
-                <div className="aspect-square overflow-hidden bg-secondary/20">
+                <PhoneFrame>
                   <img
                     src={getDriveImageUrl(image.id)}
                     alt={image.alt}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                    className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
                     loading="lazy"
                     onError={(e) => {
                       // Fallback if direct image doesn't load
@@ -212,13 +214,13 @@ const GraphicsPortfolio = () => {
                       target.src = `https://drive.google.com/thumbnail?id=${image.id}&sz=w1000`;
                     }}
                   />
-                </div>
-                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                  <ZoomIn className="w-8 h-8 text-white" />
-                </div>
-                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <p className="text-white font-body text-base">{image.alt}</p>
-                </div>
+                  <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <ZoomIn className="w-8 h-8 text-white" />
+                  </div>
+                  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <p className="text-white font-body text-base">{image.alt}</p>
+                  </div>
+                </PhoneFrame>
               </motion.div>
             ))}
           </div>

@@ -5,6 +5,7 @@ import {
   Dialog,
   DialogContent,
 } from "@/components/ui/dialog";
+import PhoneFrame from "./PhoneFrame";
 
 // Convert Google Drive file links to embeddable video URLs
 const getDriveVideoUrl = (fileId: string) => {
@@ -209,8 +210,8 @@ const VideoShowcase = () => {
                 </a>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 md:gap-6">
-                {category.videos.map((video) => {
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8 items-start">
+                {category.videos.map((video, i) => {
                   globalIndex += 1;
                   const index = globalIndex;
                   return (
@@ -220,10 +221,11 @@ const VideoShowcase = () => {
                       whileInView={{ opacity: 1, scale: 1 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.4 }}
-                      className="group relative overflow-hidden rounded-lg glass-card cursor-pointer aspect-[9/16]"
+                      className="group relative cursor-pointer transition-transform duration-300 hover:-translate-y-1.5"
+                      style={{ marginTop: i % 2 === 1 ? "1.75rem" : 0 }}
                       onClick={() => setSelectedVideo(index)}
                     >
-                      <div className="w-full h-full relative bg-secondary/20">
+                      <PhoneFrame>
                         <iframe
                           src={getDriveVideoUrl(video.id)}
                           title={video.title}
@@ -239,10 +241,10 @@ const VideoShowcase = () => {
                             <span className="font-body text-sm font-semibold">View</span>
                           </div>
                         </div>
-                      </div>
-                      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-3 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <p className="text-white font-body text-sm">{video.title}</p>
-                      </div>
+                        <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                          <p className="text-white font-body text-sm">{video.title}</p>
+                        </div>
+                      </PhoneFrame>
                     </motion.div>
                   );
                 })}
