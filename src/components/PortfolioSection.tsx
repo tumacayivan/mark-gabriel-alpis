@@ -16,7 +16,7 @@ const categories = [
 const PortfolioSection = () => {
   return (
     <section id="portfolio" className="section-padding bg-secondary/30">
-      <div className="w-full">
+      <div className="max-w-5xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}

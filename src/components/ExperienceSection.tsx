@@ -39,7 +39,7 @@ const experiences = [
   {
     title: "Video Editor",
     company: "Dr Anthony Youn",
-    period: "2023–Present",
+    period: "2023–2024",
     description:
       "As a member of the Dr. Youn Show team, I transformed raw conversations and recordings into polished podcast episodes, short-form reels, and engaging social content. My role went beyond simple editing, emphasizing storytelling by shaping the pacing, flow, and visuals to ensure each episode resonated with the audience.",
   },

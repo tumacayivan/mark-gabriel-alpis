@@ -11,6 +11,8 @@ const links = [
   { label: "Contact", href: "#contact" },
 ];
 
+const RESUME_URL = "https://drive.google.com/file/d/1J0NBl72uBn_0_FpV1PHobqvbyNLnjdjv/view";
+
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -49,6 +51,14 @@ const Navbar = () => {
               {link.label}
             </a>
           ))}
+          <a
+            href={RESUME_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-4 py-2 border border-primary/60 text-primary hover:bg-primary hover:text-primary-foreground text-base font-body font-semibold tracking-wider uppercase rounded transition-colors"
+          >
+            Resume
+          </a>
           <ThemeToggle />
         </div>
 
@@ -82,6 +92,15 @@ const Navbar = () => {
               {link.label}
             </a>
           ))}
+          <a
+            href={RESUME_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMenuOpen(false)}
+            className="block text-primary hover:text-primary/80 text-base font-body font-semibold tracking-wider uppercase transition-colors"
+          >
+            Resume
+          </a>
         </motion.div>
       )}
     </motion.nav>

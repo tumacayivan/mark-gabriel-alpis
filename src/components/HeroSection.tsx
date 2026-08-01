@@ -8,6 +8,8 @@ const roles = [
   "Virtual Assistant",
 ];
 
+const RESUME_URL = "https://drive.google.com/file/d/1J0NBl72uBn_0_FpV1PHobqvbyNLnjdjv/view";
+
 const HeroSection = () => {
   return (
     <section className="relative min-h-screen grid lg:grid-cols-2 overflow-hidden">
@@ -102,6 +104,14 @@ const HeroSection = () => {
             className="px-8 py-4 border-2 border-primary/50 text-foreground font-hero text-lg tracking-widest uppercase rounded hover:border-primary hover:text-primary transition-all text-center hover:scale-[1.03]"
           >
             Get in Touch
+          </a>
+          <a
+            href={RESUME_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-8 py-4 border-2 border-primary/50 text-foreground font-hero text-lg tracking-widest uppercase rounded hover:border-primary hover:text-primary transition-all text-center hover:scale-[1.03]"
+          >
+            Resume
           </a>
         </motion.div>
       </div>
