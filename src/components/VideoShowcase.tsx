@@ -5,6 +5,7 @@ import {
   Dialog,
   DialogContent,
 } from "@/components/ui/dialog";
+import PhoneFrame from "./PhoneFrame";
 
 // Convert Google Drive file links to embeddable video URLs
 const getDriveVideoUrl = (fileId: string) => {
@@ -12,7 +13,22 @@ const getDriveVideoUrl = (fileId: string) => {
 };
 
 // Video portfolio organized by categories
-const videoCategories = [
+const videoCategories: {
+  name: string;
+  folderLink?: string;
+  videos: { id: string; title: string; driveLink: string }[];
+}[] = [
+  {
+    name: "AI Video – E-commerce Ads",
+    videos: [
+      { id: "1YVjr_eSYw4MVDxwXG1uLLeog2R6SYiJa", title: "E-commerce Ad 1", driveLink: "https://drive.google.com/file/d/1YVjr_eSYw4MVDxwXG1uLLeog2R6SYiJa/view?usp=drive_link" },
+      { id: "1haSFHbqrLbmEre422u4b1a1gdpPuZoJW", title: "E-commerce Ad 2", driveLink: "https://drive.google.com/file/d/1haSFHbqrLbmEre422u4b1a1gdpPuZoJW/view?usp=drive_link" },
+      { id: "1_7lkfQjcg0pyBKMRfC4NkR_xQyITxVjC", title: "E-commerce Ad 3", driveLink: "https://drive.google.com/file/d/1_7lkfQjcg0pyBKMRfC4NkR_xQyITxVjC/view?usp=drive_link" },
+      { id: "1-bhs-_aqSoBFtF6IRRC7HYJjYbHkUd68", title: "E-commerce Ad 4", driveLink: "https://drive.google.com/file/d/1-bhs-_aqSoBFtF6IRRC7HYJjYbHkUd68/view?usp=drive_link" },
+      { id: "11JxcRVd_crxGLgfvD7vjg6dYKDkBxqSV", title: "E-commerce Ad 5", driveLink: "https://drive.google.com/file/d/11JxcRVd_crxGLgfvD7vjg6dYKDkBxqSV/view?usp=drive_link" },
+      { id: "1cA7yOjfftJWsltlTq0anSP98WBBlOmhB", title: "E-commerce Ad 6", driveLink: "https://drive.google.com/file/d/1cA7yOjfftJWsltlTq0anSP98WBBlOmhB/view?usp=drive_link" },
+    ],
+  },
   {
     name: "Ad Edits",
     folderLink: "https://drive.google.com/drive/folders/11L4AV16lwUziWI4Q7iW69pMtbjVQUoK_?usp=drive_link",
@@ -198,19 +214,21 @@ const VideoShowcase = () => {
             <div key={category.name}>
               <div className="flex items-center justify-between mb-6 flex-wrap gap-2">
                 <h4 className="font-display text-3xl md:text-3xl">{category.name}</h4>
-                <a
-                  href={category.folderLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-base text-muted-foreground hover:text-primary transition-colors font-body"
-                >
-                  <FolderOpen className="w-4 h-4" />
-                  View folder
-                </a>
+                {category.folderLink && (
+                  <a
+                    href={category.folderLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-base text-muted-foreground hover:text-primary transition-colors font-body"
+                  >
+                    <FolderOpen className="w-4 h-4" />
+                    View folder
+                  </a>
+                )}
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                {category.videos.map((video) => {
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8 items-start">
+                {category.videos.map((video, i) => {
                   globalIndex += 1;
                   const index = globalIndex;
                   return (
@@ -220,10 +238,11 @@ const VideoShowcase = () => {
                       whileInView={{ opacity: 1, scale: 1 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.4 }}
-                      className="group relative overflow-hidden rounded-lg glass-card cursor-pointer aspect-[9/16]"
+                      className="group relative cursor-pointer transition-transform duration-300 hover:-translate-y-1.5"
+                      style={{ marginTop: i % 2 === 1 ? "1.75rem" : 0 }}
                       onClick={() => setSelectedVideo(index)}
                     >
-                      <div className="w-full h-full relative bg-secondary/20">
+                      <PhoneFrame>
                         <iframe
                           src={getDriveVideoUrl(video.id)}
                           title={video.title}
@@ -239,10 +258,10 @@ const VideoShowcase = () => {
                             <span className="font-body text-sm font-semibold">View</span>
                           </div>
                         </div>
-                      </div>
-                      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-3 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <p className="text-white font-body text-sm">{video.title}</p>
-                      </div>
+                        <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                          <p className="text-white font-body text-sm">{video.title}</p>
+                        </div>
+                      </PhoneFrame>
                     </motion.div>
                   );
                 })}

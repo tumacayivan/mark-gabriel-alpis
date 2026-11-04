@@ -5,6 +5,7 @@ import {
   Dialog,
   DialogContent,
 } from "@/components/ui/dialog";
+import PhoneFrame from "./PhoneFrame";
 
 // Convert Google Drive file links to direct image URLs
 const getDriveImageUrl = (fileId: string) => {
@@ -121,22 +122,23 @@ const GraphicsShowcase = () => {
         <p className="text-muted-foreground text-center mb-8 font-body max-w-2xl mx-auto">
           A selection of branding, social media graphics, marketing materials, and visual storytelling projects.
         </p>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8 items-start">
           {graphicsImages.map((image, index) => (
             <motion.div
               key={image.id}
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: index * 0.05 }}
-              className="group relative overflow-hidden rounded-lg glass-card cursor-pointer aspect-square"
+              transition={{ duration: 0.4, delay: (index % 4) * 0.05 }}
+              className="group relative cursor-pointer transition-transform duration-300 hover:-translate-y-1.5"
+              style={{ marginTop: index % 2 === 1 ? "1.75rem" : 0 }}
               onClick={() => setSelectedImage(index)}
             >
-              <div className="w-full h-full overflow-hidden bg-secondary/20">
+              <PhoneFrame>
                 <img
                   src={getDriveImageUrl(image.id)}
                   alt={image.alt}
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                  className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
                   loading="lazy"
                   onError={(e) => {
                     // Fallback if direct image doesn't load
@@ -144,10 +146,10 @@ const GraphicsShowcase = () => {
                     target.src = `https://drive.google.com/thumbnail?id=${image.id}&sz=w1000`;
                   }}
                 />
-              </div>
-              <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                <ZoomIn className="w-6 h-6 text-white" />
-              </div>
+                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                  <ZoomIn className="w-6 h-6 text-white" />
+                </div>
+              </PhoneFrame>
             </motion.div>
           ))}
         </div>

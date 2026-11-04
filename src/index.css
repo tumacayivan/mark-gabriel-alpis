@@ -1,49 +1,100 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  /* ============================================================
+     LIGHT THEME — "Daylight Web-Slinger"
+     Bright comic-book paper, classic red + suit blue on white
+     ============================================================ */
   :root {
-    --background: 220 15% 8%;
-    --foreground: 40 20% 92%;
+    --background: 210 40% 98%;
+    --foreground: 226 60% 9%;
 
-    --card: 220 12% 12%;
-    --card-foreground: 40 20% 92%;
+    --card: 0 0% 100%;
+    --card-foreground: 226 60% 9%;
 
-    --popover: 220 12% 12%;
-    --popover-foreground: 40 20% 92%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 226 60% 9%;
 
-    --primary: 38 90% 55%;
-    --primary-foreground: 220 15% 8%;
+    --primary: 353 85% 47%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 10% 18%;
-    --secondary-foreground: 40 20% 85%;
+    --secondary: 216 40% 93%;
+    --secondary-foreground: 226 50% 14%;
 
-    --muted: 220 10% 16%;
-    --muted-foreground: 220 10% 55%;
+    --muted: 216 35% 92%;
+    --muted-foreground: 224 16% 40%;
 
-    --accent: 38 70% 45%;
-    --accent-foreground: 40 20% 95%;
+    --accent: 222 78% 48%;
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 353 85% 47%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 220 10% 20%;
-    --input: 220 10% 20%;
-    --ring: 38 90% 55%;
+    --border: 220 30% 84%;
+    --input: 220 30% 84%;
+    --ring: 353 85% 47%;
 
     --radius: 0.5rem;
 
-    --sidebar-background: 220 15% 8%;
-    --sidebar-foreground: 40 20% 92%;
-    --sidebar-primary: 38 90% 55%;
-    --sidebar-primary-foreground: 220 15% 8%;
-    --sidebar-accent: 220 10% 18%;
-    --sidebar-accent-foreground: 40 20% 92%;
-    --sidebar-border: 220 10% 20%;
-    --sidebar-ring: 38 90% 55%;
+    --sidebar-background: 210 40% 98%;
+    --sidebar-foreground: 226 60% 9%;
+    --sidebar-primary: 353 85% 47%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 216 40% 93%;
+    --sidebar-accent-foreground: 226 50% 14%;
+    --sidebar-border: 220 30% 84%;
+    --sidebar-ring: 353 85% 47%;
+
+    --web-line: 226 60% 9%;
+  }
+
+  /* ============================================================
+     DARK THEME — "Midnight Suit"
+     Deep navy of the Spidey suit, glowing red + electric blue
+     ============================================================ */
+  .dark {
+    --background: 226 48% 5%;
+    --foreground: 0 0% 96%;
+
+    --card: 227 42% 9%;
+    --card-foreground: 0 0% 96%;
+
+    --popover: 227 42% 9%;
+    --popover-foreground: 0 0% 96%;
+
+    --primary: 353 90% 52%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 224 46% 15%;
+    --secondary-foreground: 0 0% 93%;
+
+    --muted: 226 36% 13%;
+    --muted-foreground: 222 16% 64%;
+
+    --accent: 221 84% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 353 90% 52%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 224 42% 19%;
+    --input: 224 42% 19%;
+    --ring: 353 90% 52%;
+
+    --sidebar-background: 226 48% 5%;
+    --sidebar-foreground: 0 0% 96%;
+    --sidebar-primary: 353 90% 52%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 224 46% 15%;
+    --sidebar-accent-foreground: 0 0% 96%;
+    --sidebar-border: 224 42% 19%;
+    --sidebar-ring: 353 90% 52%;
+
+    --web-line: 0 0% 100%;
   }
 }
 
@@ -54,6 +105,7 @@
 
   body {
     @apply bg-background text-foreground font-body antialiased;
+    transition: background-color 0.4s ease, color 0.4s ease;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -62,8 +114,26 @@
 }
 
 @layer utilities {
+  /* ---------- Typography treatments ---------- */
+  .font-hero {
+    font-family: 'Anton', 'Bebas Neue', sans-serif;
+  }
+
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent;
+    @apply bg-clip-text text-transparent bg-gradient-to-br from-primary via-primary to-accent;
+  }
+
+  /* Comic "movie poster" title — red core, blue-shifted depth */
+  .text-hero-gradient {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--foreground)) 0%,
+      hsl(var(--foreground)) 45%,
+      hsl(var(--primary)) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
   .section-padding {
@@ -72,5 +142,77 @@
 
   .glass-card {
     @apply bg-card/60 backdrop-blur-md border border-border/50 rounded-lg;
+  }
+
+  /* ---------- Spider-web textures ---------- */
+  .web-bg {
+    background-image:
+      repeating-conic-gradient(
+        from 0deg at 50% 50%,
+        hsl(var(--web-line) / 0.05) 0deg,
+        transparent 0.6deg 30deg
+      ),
+      radial-gradient(circle at 50% 50%, transparent 0, transparent 6%, hsl(var(--web-line) / 0.04) 6.3%, transparent 6.6%),
+      radial-gradient(circle at 50% 50%, transparent 0, transparent 14%, hsl(var(--web-line) / 0.04) 14.3%, transparent 14.6%),
+      radial-gradient(circle at 50% 50%, transparent 0, transparent 24%, hsl(var(--web-line) / 0.035) 24.3%, transparent 24.6%),
+      radial-gradient(circle at 50% 50%, transparent 0, transparent 36%, hsl(var(--web-line) / 0.03) 36.3%, transparent 36.6%),
+      radial-gradient(circle at 50% 50%, transparent 0, transparent 50%, hsl(var(--web-line) / 0.025) 50.3%, transparent 50.6%);
+  }
+
+  .web-corner {
+    background-image:
+      repeating-conic-gradient(
+        from 0deg at 0% 0%,
+        hsl(var(--web-line) / 0.14) 0deg,
+        transparent 0.5deg 11.25deg
+      ),
+      radial-gradient(circle at 0% 0%, transparent 0, transparent 18%, hsl(var(--web-line) / 0.12) 18.3%, transparent 18.6%),
+      radial-gradient(circle at 0% 0%, transparent 0, transparent 38%, hsl(var(--web-line) / 0.1) 38.3%, transparent 38.6%),
+      radial-gradient(circle at 0% 0%, transparent 0, transparent 62%, hsl(var(--web-line) / 0.08) 62.3%, transparent 62.6%),
+      radial-gradient(circle at 0% 0%, transparent 0, transparent 90%, hsl(var(--web-line) / 0.06) 90.3%, transparent 90.6%);
+  }
+
+  /* Halftone comic dots */
+  .halftone {
+    background-image: radial-gradient(hsl(var(--primary) / 0.35) 1.4px, transparent 1.6px);
+    background-size: 10px 10px;
+  }
+
+  /* ---------- Glows ---------- */
+  .web-glow {
+    box-shadow: 0 0 28px hsl(var(--primary) / 0.4), 0 0 6px hsl(var(--primary) / 0.55);
+  }
+
+  .web-glow-sm {
+    box-shadow: 0 0 12px hsl(var(--primary) / 0.35);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 22px hsl(var(--primary) / 0.5);
+  }
+
+  .text-outline {
+    -webkit-text-stroke: 1.5px hsl(var(--primary) / 0.6);
+  }
+
+  /* Animated marquee for the "release" ticker */
+  .animate-marquee {
+    animation: marquee 22s linear infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+}
+
+@layer utilities {
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { text-shadow: 0 0 18px hsl(var(--primary) / 0.35); }
+    50% { text-shadow: 0 0 34px hsl(var(--primary) / 0.7); }
   }
 }

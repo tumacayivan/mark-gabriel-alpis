@@ -16,16 +16,21 @@ const categories = [
 const PortfolioSection = () => {
   return (
     <section id="portfolio" className="section-padding bg-secondary/30">
-      <div className="w-full">
+      <div className="max-w-5xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="font-display text-6xl md:text-7xl mb-2">Portfolio</h2>
-          <div className="w-16 h-1 bg-primary mb-6" />
-          <p className="text-muted-foreground max-w-2xl mb-12 font-body">
+          <p className="text-primary font-hero text-sm md:text-base tracking-[0.4em] uppercase mb-3">
+            ✦ The Multiverse Of Work ✦
+          </p>
+          <h2 className="font-hero text-6xl md:text-8xl lg:text-9xl uppercase leading-[0.85] mb-4 text-hero-gradient">
+            Portfolio
+          </h2>
+          <div className="w-24 h-1.5 bg-primary web-glow-sm mb-6" />
+          <p className="text-muted-foreground text-lg max-w-2xl mb-14 font-body">
             Explore my complete body of work — from video edits and graphic design
             to web projects and certifications — all organized in one place.
           </p>
@@ -49,10 +54,10 @@ const PortfolioSection = () => {
               >
                 <CardWrapper
                   {...wrapperProps}
-                  className="glass-card p-6 group hover:border-primary/50 transition-colors block"
+                  className="glass-card p-7 md:p-8 group hover:border-primary hover:-translate-y-1 hover:web-glow-sm transition-all duration-300 block h-full"
                 >
-                  <div className="flex items-start justify-between mb-2">
-                    <h3 className="font-display text-2xl group-hover:text-primary transition-colors">
+                  <div className="flex items-start justify-between mb-3">
+                    <h3 className="font-hero text-2xl md:text-3xl uppercase tracking-wide group-hover:text-primary transition-colors">
                       {cat.title}
                     </h3>
                     {isGraphicDesign && (

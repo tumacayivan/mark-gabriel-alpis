@@ -1,6 +1,15 @@
 import { motion } from "framer-motion";
 import profilePicture from "@/assets/profile-picture.jpg";
 
+const roles = [
+  "Video Editor",
+  "Graphic Designer",
+  "Web Designer",
+  "Virtual Assistant",
+];
+
+const RESUME_URL = "https://drive.google.com/file/d/1J0NBl72uBn_0_FpV1PHobqvbyNLnjdjv/view";
+
 const HeroSection = () => {
   return (
     <section className="relative min-h-screen grid lg:grid-cols-2 overflow-hidden">
@@ -9,42 +18,68 @@ const HeroSection = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8 }}
-        className="relative h-[60vh] lg:h-screen"
+        className="relative h-[62vh] lg:h-screen"
       >
         <img
           src={profilePicture}
           alt="Mark Gabriel Alpis"
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
+        {/* Cinematic red/blue duotone wash */}
+        <div className="absolute inset-0 bg-gradient-to-tr from-primary/25 via-transparent to-accent/25 mix-blend-overlay" />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent lg:bg-gradient-to-r" />
+        {/* Halftone comic texture over the image edge */}
+        <div className="pointer-events-none absolute inset-0 halftone opacity-20 mix-blend-soft-light" />
       </motion.div>
 
       {/* Right column — information */}
-      <div className="relative z-10 flex flex-col justify-center px-6 sm:px-10 lg:px-16 py-12">
+      <div className="relative z-10 flex flex-col justify-center px-6 sm:px-10 lg:px-16 py-12 web-bg">
+        {/* Corner spider-web overlay */}
+        <div className="pointer-events-none absolute top-0 right-0 w-72 h-72 web-corner opacity-70 [transform:scaleX(-1)]" />
+
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.15 }}
-          className="text-primary font-body text-sm md:text-base tracking-[0.3em] uppercase mb-4"
+          className="text-primary font-body text-xs md:text-sm tracking-[0.4em] uppercase mb-4 font-bold"
         >
-          Video Editor / Graphic Designer / Web Designer / Virtual Assistant
+          ✦ The Portfolio Of ✦
         </motion.p>
 
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.25 }}
-          className="font-display text-5xl md:text-7xl lg:text-8xl tracking-wide leading-none mb-6"
+          className="font-hero text-6xl sm:text-7xl md:text-8xl lg:text-[7.5rem] xl:text-[9rem] tracking-tight leading-[0.82] mb-6 uppercase"
         >
-          Mark Gabriel
-          <br />
-          <span className="text-gradient">Alpis</span>
+          <span className="block text-hero-gradient">Mark</span>
+          <span className="block text-hero-gradient">Gabriel</span>
+          <span className="block text-gradient text-glow animate-pulse-glow">Alpis</span>
         </motion.h1>
+
+        {/* Movie-style role tagline */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-6"
+        >
+          {roles.map((role, i) => (
+            <span key={role} className="flex items-center gap-3">
+              <span className="font-hero text-lg md:text-xl uppercase tracking-wide text-foreground/90">
+                {role}
+              </span>
+              {i < roles.length - 1 && (
+                <span className="text-primary text-lg leading-none">✦</span>
+              )}
+            </span>
+          ))}
+        </motion.div>
 
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
+          transition={{ duration: 0.6, delay: 0.5 }}
           className="text-muted-foreground font-body text-base md:text-lg max-w-xl mb-10 leading-relaxed"
         >
           Creative and detail-oriented professional delivering visually compelling
@@ -55,38 +90,56 @@ const HeroSection = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.55 }}
+          transition={{ duration: 0.6, delay: 0.6 }}
           className="flex flex-col sm:flex-row gap-4"
         >
           <a
             href="#portfolio"
-            className="px-8 py-3 bg-primary text-primary-foreground font-body font-semibold text-base tracking-wider uppercase rounded hover:bg-primary/90 transition-colors text-center"
+            className="px-8 py-4 bg-primary text-primary-foreground font-hero text-lg tracking-widest uppercase rounded hover:bg-primary/90 transition-all text-center web-glow hover:scale-[1.03]"
           >
             View Portfolio
           </a>
           <a
             href="#contact"
-            className="px-8 py-3 border border-foreground/30 text-foreground font-body font-semibold text-base tracking-wider uppercase rounded hover:border-primary hover:text-primary transition-colors text-center"
+            className="px-8 py-4 border-2 border-primary/50 text-foreground font-hero text-lg tracking-widest uppercase rounded hover:border-primary hover:text-primary transition-all text-center hover:scale-[1.03]"
           >
             Get in Touch
+          </a>
+          <a
+            href={RESUME_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-8 py-4 border-2 border-primary/50 text-foreground font-hero text-lg tracking-widest uppercase rounded hover:border-primary hover:text-primary transition-all text-center hover:scale-[1.03]"
+          >
+            Resume
           </a>
         </motion.div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 1 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20"
-      >
-        <div className="w-5 h-8 border-2 border-foreground/30 rounded-full flex justify-center">
-          <motion.div
-            animate={{ y: [0, 10, 0] }}
-            transition={{ repeat: Infinity, duration: 1.5 }}
-            className="w-1 h-2 bg-primary rounded-full mt-1.5"
-          />
+      {/* Movie-release ticker strip across the bottom */}
+      <div className="absolute bottom-0 left-0 right-0 z-20 border-t border-primary/30 bg-primary/10 backdrop-blur-sm overflow-hidden">
+        <div className="flex animate-marquee whitespace-nowrap py-2.5">
+          {[0, 1].map((dup) => (
+            <div key={dup} className="flex items-center gap-8 pr-8" aria-hidden={dup === 1}>
+              {[
+                "VIDEO EDITING",
+                "GRAPHIC DESIGN",
+                "WEB DESIGN",
+                "AI CONTENT",
+                "SCRIPTWRITING",
+                "VIRTUAL ASSISTANT",
+              ].map((item) => (
+                <span key={item} className="flex items-center gap-8">
+                  <span className="font-hero text-sm tracking-[0.25em] uppercase text-primary">
+                    {item}
+                  </span>
+                  <span className="text-primary/60">✦</span>
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 };
