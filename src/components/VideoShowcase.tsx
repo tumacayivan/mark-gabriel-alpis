@@ -13,7 +13,22 @@ const getDriveVideoUrl = (fileId: string) => {
 };
 
 // Video portfolio organized by categories
-const videoCategories = [
+const videoCategories: {
+  name: string;
+  folderLink?: string;
+  videos: { id: string; title: string; driveLink: string }[];
+}[] = [
+  {
+    name: "AI Video – E-commerce Ads",
+    videos: [
+      { id: "1YVjr_eSYw4MVDxwXG1uLLeog2R6SYiJa", title: "E-commerce Ad 1", driveLink: "https://drive.google.com/file/d/1YVjr_eSYw4MVDxwXG1uLLeog2R6SYiJa/view?usp=drive_link" },
+      { id: "1haSFHbqrLbmEre422u4b1a1gdpPuZoJW", title: "E-commerce Ad 2", driveLink: "https://drive.google.com/file/d/1haSFHbqrLbmEre422u4b1a1gdpPuZoJW/view?usp=drive_link" },
+      { id: "1_7lkfQjcg0pyBKMRfC4NkR_xQyITxVjC", title: "E-commerce Ad 3", driveLink: "https://drive.google.com/file/d/1_7lkfQjcg0pyBKMRfC4NkR_xQyITxVjC/view?usp=drive_link" },
+      { id: "1-bhs-_aqSoBFtF6IRRC7HYJjYbHkUd68", title: "E-commerce Ad 4", driveLink: "https://drive.google.com/file/d/1-bhs-_aqSoBFtF6IRRC7HYJjYbHkUd68/view?usp=drive_link" },
+      { id: "11JxcRVd_crxGLgfvD7vjg6dYKDkBxqSV", title: "E-commerce Ad 5", driveLink: "https://drive.google.com/file/d/11JxcRVd_crxGLgfvD7vjg6dYKDkBxqSV/view?usp=drive_link" },
+      { id: "1cA7yOjfftJWsltlTq0anSP98WBBlOmhB", title: "E-commerce Ad 6", driveLink: "https://drive.google.com/file/d/1cA7yOjfftJWsltlTq0anSP98WBBlOmhB/view?usp=drive_link" },
+    ],
+  },
   {
     name: "Ad Edits",
     folderLink: "https://drive.google.com/drive/folders/11L4AV16lwUziWI4Q7iW69pMtbjVQUoK_?usp=drive_link",
@@ -199,15 +214,17 @@ const VideoShowcase = () => {
             <div key={category.name}>
               <div className="flex items-center justify-between mb-6 flex-wrap gap-2">
                 <h4 className="font-display text-3xl md:text-3xl">{category.name}</h4>
-                <a
-                  href={category.folderLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-base text-muted-foreground hover:text-primary transition-colors font-body"
-                >
-                  <FolderOpen className="w-4 h-4" />
-                  View folder
-                </a>
+                {category.folderLink && (
+                  <a
+                    href={category.folderLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-base text-muted-foreground hover:text-primary transition-colors font-body"
+                  >
+                    <FolderOpen className="w-4 h-4" />
+                    View folder
+                  </a>
+                )}
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8 items-start">
