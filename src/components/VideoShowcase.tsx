@@ -27,6 +27,8 @@ const videoCategories: {
       { id: "1-bhs-_aqSoBFtF6IRRC7HYJjYbHkUd68", title: "E-commerce Ad 4", driveLink: "https://drive.google.com/file/d/1-bhs-_aqSoBFtF6IRRC7HYJjYbHkUd68/view?usp=drive_link" },
       { id: "11JxcRVd_crxGLgfvD7vjg6dYKDkBxqSV", title: "E-commerce Ad 5", driveLink: "https://drive.google.com/file/d/11JxcRVd_crxGLgfvD7vjg6dYKDkBxqSV/view?usp=drive_link" },
       { id: "1cA7yOjfftJWsltlTq0anSP98WBBlOmhB", title: "E-commerce Ad 6", driveLink: "https://drive.google.com/file/d/1cA7yOjfftJWsltlTq0anSP98WBBlOmhB/view?usp=drive_link" },
+      { id: "1tHZIMzX8FXWkrGmpJAl3o4aXiYRd32dU", title: "E-commerce Ad 7", driveLink: "https://drive.google.com/file/d/1tHZIMzX8FXWkrGmpJAl3o4aXiYRd32dU/view?usp=drive_link" },
+      { id: "1diqEHt1Q5A7-xchewdM7cpnqT5Lhlbds", title: "E-commerce Ad 8", driveLink: "https://drive.google.com/file/d/1diqEHt1Q5A7-xchewdM7cpnqT5Lhlbds/view?usp=drive_link" },
     ],
   },
   {
