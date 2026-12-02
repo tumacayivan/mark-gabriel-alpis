@@ -72,7 +72,7 @@ const SkillsSection = () => {
         transition={{ duration: 0.6 }}
       >
         <h2 className="font-display text-6xl md:text-7xl mb-2">Skills & Softwares</h2>
-        <div className="w-16 h-1 bg-primary mb-12" />
+        <div className="w-16 h-1 forge-rule mb-12" />
       </motion.div>
 
       {/* Software categories */}

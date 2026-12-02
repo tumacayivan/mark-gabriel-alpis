@@ -61,7 +61,7 @@ const ToolsSection = () => {
           <h2 className="font-display text-6xl md:text-7xl mb-2">
             <span className="text-primary">Tools</span>
           </h2>
-          <div className="w-16 h-1 bg-primary mb-6" />
+          <div className="w-16 h-1 forge-rule mb-6" />
           <p className="text-muted-foreground max-w-2xl font-body">
             Professional software and platforms I use to deliver high-quality creative
             work and manage projects efficiently.

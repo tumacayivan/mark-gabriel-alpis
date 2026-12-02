@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
-import SpiderEmblem from "./SpiderEmblem";
+import CrestEmblem from "./CrestEmblem";
 
 const links = [
   { label: "About", href: "#about" },
@@ -34,7 +34,7 @@ const Navbar = () => {
     >
       <div className="w-full px-6 py-4 flex items-center justify-between">
         <a href="#" className="group flex items-center gap-2.5">
-          <SpiderEmblem className="w-8 h-8 text-primary transition-transform duration-500 group-hover:rotate-[360deg]" />
+          <CrestEmblem className="w-8 h-8 text-primary transition-transform duration-500 group-hover:scale-110 group-hover:drop-shadow-[0_0_10px_hsl(var(--primary)/0.7)]" />
           <span className="font-hero text-2xl md:text-3xl tracking-[0.15em] text-primary text-glow">
             MGA
           </span>

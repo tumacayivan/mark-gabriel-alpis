@@ -12,7 +12,7 @@ const ContactSection = () => {
           transition={{ duration: 0.6 }}
         >
           <h2 className="font-display text-6xl md:text-7xl mb-2">Get in Touch</h2>
-          <div className="w-16 h-1 bg-primary mx-auto mb-6" />
+          <div className="w-16 h-1 forge-rule mx-auto mb-6" />
           <p className="text-muted-foreground mb-12 font-body max-w-xl mx-auto">
             Interested in working together? Feel free to reach out — I'm always open
             to new projects and creative collaborations.
