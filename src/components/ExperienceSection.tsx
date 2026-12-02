@@ -2,16 +2,30 @@ import { motion } from "framer-motion";
 
 const experiences = [
   {
+    title: "AI Video Editor & AI Content Creator",
+    company: "Malaberg",
+    period: "2024–2026",
+    description:
+      "Worked with Malaberg to create AI-generated video content and advertising creatives for e-commerce and direct-to-consumer (DTC) brands. Produced product-focused video ads and UGC-style creatives designed for platforms such as Meta and TikTok, adapting visual storytelling and creative approaches to different products and target audiences. Worked on video creatives for brands including Veila Astaxanthin, Apex Labs, Seora, Nutreva, and Ancient Roots Olive Oil. Experienced in using AI-powered video generation tools combined with traditional editing techniques to develop engaging product presentations, marketing creatives, and performance-driven advertising content.",
+  },
+  {
+    title: "AI Video Editor & AI Content Creator",
+    company: "Scentsible",
+    period: "2025–2026",
+    description:
+      "Created AI-generated video content and advertising creatives for Scentsible's product line, focusing on visually engaging product showcases and marketing videos. Utilized AI-powered video generation tools and professional editing techniques to develop compelling product visuals, promotional content, and UGC-style ad creatives tailored for e-commerce marketing. Focused on combining creative storytelling, product presentation, and attention-grabbing visuals to produce content suitable for digital advertising and social media platforms.",
+  },
+  {
     title: "Video Editor & Social Media Manager",
     company: "Heaven Bound",
-    period: "2025–Present",
+    period: "2025–2026",
     description:
       "Video Editor and Social Media Manager for Heaven Bound, responsible for editing music videos, promotional content, and engaging short-form videos for Instagram and other social media platforms. Managed multiple social media accounts, ensuring consistent branding, audience engagement, and content scheduling. Experienced in editing short-form content for artists such as Kolbe and 4KL (Kendrick), creating visually engaging reels and promotional clips optimized for social media growth and audience retention.",
   },
   {
     title: "Video Editor & AI Specialist",
     company: "CAM Production",
-    period: "2025–Present",
+    period: "2025–2026",
     description:
       "Video Editor and AI Specialist at CAM Production, specializing in creating cinematic films and high-quality visual content using AI-powered creative tools such as Higgsfield. Experienced in AI-assisted video production, storytelling, visual effects, and editing workflows to produce engaging and modern digital content. Skilled in combining traditional video editing techniques with AI-generated visuals to create cinematic short films, promotional videos, and social media content that align with creative direction and audience engagement goals.",
   },
@@ -70,7 +84,7 @@ const ExperienceSection = () => {
           transition={{ duration: 0.6 }}
         >
           <h2 className="font-display text-6xl md:text-7xl mb-2">Work Experience</h2>
-          <div className="w-16 h-1 bg-primary mb-12" />
+          <div className="w-16 h-1 forge-rule mb-12" />
         </motion.div>
 
         <div className="space-y-0">

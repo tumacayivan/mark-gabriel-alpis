@@ -10,7 +10,7 @@ const AboutSection = () => {
         transition={{ duration: 0.6 }}
       >
         <h2 className="font-display text-6xl md:text-7xl mb-2">About Me</h2>
-        <div className="w-16 h-1 bg-primary mb-10" />
+        <div className="w-16 h-1 forge-rule mb-10" />
       </motion.div>
 
       <div className="grid md:grid-cols-2 gap-12">
@@ -22,20 +22,26 @@ const AboutSection = () => {
           className="space-y-5 text-muted-foreground leading-relaxed text-lg"
         >
           <p>
-            Creative and detail-oriented Video Editor, Graphic Designer, Web Designer,
-            Virtual Assistant, and AI Content Specialist with a versatile skill set and a
-            proven ability to deliver visually compelling and engaging digital content.
-            Experienced in producing high-quality videos, designing impactful graphics,
-            developing user-friendly websites, and leveraging AI-powered tools to streamline
-            workflows, enhance creativity, and improve content production efficiency.
+            I'm an AI Content Creator and Video Editor specializing in AI-powered
+            e-commerce content and direct-response advertising.
           </p>
           <p>
-            Proficient in industry-standard tools such as Adobe Creative Suite
-            (Premiere Pro, After Effects, Photoshop, Illustrator), Figma, and WordPress,
-            along with AI platforms including ChatGPT, HeyGen, ElevenLabs, Veo, Midjourney,
-            Higgsfield and other AI-assisted creative tools. Possesses a strong eye for
-            aesthetics, storytelling, branding, and functionality, with the ability to adapt
-            quickly to evolving digital trends and client needs.
+            I help DTC and e-commerce brands create engaging product videos, UGC-style
+            ads, AI-generated creatives, and performance-driven content for Meta and TikTok.
+          </p>
+          <p>
+            My approach combines creative storytelling with direct-response strategies,
+            focusing on strong hooks, strategic pacing, audience retention, and compelling
+            product presentations.
+          </p>
+          <p>
+            I'm comfortable working with AI-powered video generation tools and professional
+            editing software to produce high-quality creatives efficiently. I value fast
+            execution, attention to detail, and adapting quickly to creative feedback.
+          </p>
+          <p className="text-foreground">
+            My goal is simple: create content that doesn't just showcase products but makes
+            people stop scrolling, understand the value, and take action.
           </p>
         </motion.div>
 

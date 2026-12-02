@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,95 +6,95 @@
 
 @layer base {
   /* ============================================================
-     LIGHT THEME — "Daylight Web-Slinger"
-     Bright comic-book paper, classic red + suit blue on white
+     LIGHT THEME — "Forged Daylight"
+     Pale steel plate, deep emerald and burnished-gold trim
      ============================================================ */
   :root {
-    --background: 210 40% 98%;
-    --foreground: 226 60% 9%;
+    --background: 150 12% 95%;
+    --foreground: 160 30% 8%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 226 60% 9%;
+    --card: 140 10% 99%;
+    --card-foreground: 160 30% 8%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 226 60% 9%;
+    --popover: 140 10% 99%;
+    --popover-foreground: 160 30% 8%;
 
-    --primary: 353 85% 47%;
+    --primary: 152 72% 28%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 216 40% 93%;
-    --secondary-foreground: 226 50% 14%;
+    --secondary: 150 12% 89%;
+    --secondary-foreground: 160 28% 12%;
 
-    --muted: 216 35% 92%;
-    --muted-foreground: 224 16% 40%;
+    --muted: 150 10% 88%;
+    --muted-foreground: 160 8% 36%;
 
-    --accent: 222 78% 48%;
+    --accent: 38 78% 40%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 353 85% 47%;
+    --destructive: 0 72% 45%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 30% 84%;
-    --input: 220 30% 84%;
-    --ring: 353 85% 47%;
+    --border: 150 10% 80%;
+    --input: 150 10% 80%;
+    --ring: 152 72% 28%;
 
-    --radius: 0.5rem;
+    --radius: 0.375rem;
 
-    --sidebar-background: 210 40% 98%;
-    --sidebar-foreground: 226 60% 9%;
-    --sidebar-primary: 353 85% 47%;
+    --sidebar-background: 150 12% 95%;
+    --sidebar-foreground: 160 30% 8%;
+    --sidebar-primary: 152 72% 28%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 216 40% 93%;
-    --sidebar-accent-foreground: 226 50% 14%;
-    --sidebar-border: 220 30% 84%;
-    --sidebar-ring: 353 85% 47%;
+    --sidebar-accent: 150 12% 89%;
+    --sidebar-accent-foreground: 160 28% 12%;
+    --sidebar-border: 150 10% 80%;
+    --sidebar-ring: 152 72% 28%;
 
-    --web-line: 226 60% 9%;
+    --etch-line: 160 30% 10%;
   }
 
   /* ============================================================
-     DARK THEME — "Midnight Suit"
-     Deep navy of the Spidey suit, glowing red + electric blue
+     DARK THEME — "Doomsday Forge"
+     Black iron, emerald sorcery glow, gold filigree
      ============================================================ */
   .dark {
-    --background: 226 48% 5%;
-    --foreground: 0 0% 96%;
+    --background: 160 20% 4%;
+    --foreground: 140 10% 94%;
 
-    --card: 227 42% 9%;
-    --card-foreground: 0 0% 96%;
+    --card: 160 16% 7%;
+    --card-foreground: 140 10% 94%;
 
-    --popover: 227 42% 9%;
-    --popover-foreground: 0 0% 96%;
+    --popover: 160 16% 7%;
+    --popover-foreground: 140 10% 94%;
 
-    --primary: 353 90% 52%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 150 80% 45%;
+    --primary-foreground: 160 40% 4%;
 
-    --secondary: 224 46% 15%;
-    --secondary-foreground: 0 0% 93%;
+    --secondary: 160 14% 12%;
+    --secondary-foreground: 140 10% 92%;
 
-    --muted: 226 36% 13%;
-    --muted-foreground: 222 16% 64%;
+    --muted: 160 12% 11%;
+    --muted-foreground: 150 6% 62%;
 
-    --accent: 221 84% 60%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 42 82% 56%;
+    --accent-foreground: 160 40% 4%;
 
-    --destructive: 353 90% 52%;
+    --destructive: 0 75% 52%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 224 42% 19%;
-    --input: 224 42% 19%;
-    --ring: 353 90% 52%;
+    --border: 158 14% 17%;
+    --input: 158 14% 17%;
+    --ring: 150 80% 45%;
 
-    --sidebar-background: 226 48% 5%;
-    --sidebar-foreground: 0 0% 96%;
-    --sidebar-primary: 353 90% 52%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 224 46% 15%;
-    --sidebar-accent-foreground: 0 0% 96%;
-    --sidebar-border: 224 42% 19%;
-    --sidebar-ring: 353 90% 52%;
+    --sidebar-background: 160 20% 4%;
+    --sidebar-foreground: 140 10% 94%;
+    --sidebar-primary: 150 80% 45%;
+    --sidebar-primary-foreground: 160 40% 4%;
+    --sidebar-accent: 160 14% 12%;
+    --sidebar-accent-foreground: 140 10% 94%;
+    --sidebar-border: 158 14% 17%;
+    --sidebar-ring: 150 80% 45%;
 
-    --web-line: 0 0% 100%;
+    --etch-line: 140 30% 90%;
   }
 }
 
@@ -119,11 +119,21 @@
     font-family: 'Anton', 'Bebas Neue', sans-serif;
   }
 
+  /* Engraved serif for small regal labels */
+  .font-regal {
+    font-family: 'Cinzel', serif;
+  }
+
+  /* Gold-to-emerald metallic rule under section headings */
+  .forge-rule {
+    background: linear-gradient(90deg, hsl(var(--accent)), hsl(var(--primary)) 70%, transparent);
+  }
+
   .text-gradient {
     @apply bg-clip-text text-transparent bg-gradient-to-br from-primary via-primary to-accent;
   }
 
-  /* Comic "movie poster" title — red core, blue-shifted depth */
+  /* Poster title — iron white fading into emerald */
   .text-hero-gradient {
     background: linear-gradient(
       180deg,
@@ -144,46 +154,48 @@
     @apply bg-card/60 backdrop-blur-md border border-border/50 rounded-lg;
   }
 
-  /* ---------- Spider-web textures ---------- */
-  .web-bg {
+  /* ---------- Forged-iron textures ---------- */
+  /* Brushed metal grain with a low emerald glow rising from below */
+  .forge-bg {
     background-image:
-      repeating-conic-gradient(
-        from 0deg at 50% 50%,
-        hsl(var(--web-line) / 0.05) 0deg,
-        transparent 0.6deg 30deg
-      ),
-      radial-gradient(circle at 50% 50%, transparent 0, transparent 6%, hsl(var(--web-line) / 0.04) 6.3%, transparent 6.6%),
-      radial-gradient(circle at 50% 50%, transparent 0, transparent 14%, hsl(var(--web-line) / 0.04) 14.3%, transparent 14.6%),
-      radial-gradient(circle at 50% 50%, transparent 0, transparent 24%, hsl(var(--web-line) / 0.035) 24.3%, transparent 24.6%),
-      radial-gradient(circle at 50% 50%, transparent 0, transparent 36%, hsl(var(--web-line) / 0.03) 36.3%, transparent 36.6%),
-      radial-gradient(circle at 50% 50%, transparent 0, transparent 50%, hsl(var(--web-line) / 0.025) 50.3%, transparent 50.6%);
+      radial-gradient(ellipse 80% 55% at 50% 110%, hsl(var(--primary) / 0.14), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 85% -10%, hsl(var(--accent) / 0.08), transparent 70%),
+      repeating-linear-gradient(
+        115deg,
+        hsl(var(--etch-line) / 0.025) 0px,
+        hsl(var(--etch-line) / 0.025) 1px,
+        transparent 1px,
+        transparent 7px
+      );
   }
 
-  .web-corner {
+  /* Etched arcane ring with rune ticks, anchored to a corner */
+  .forge-corner {
     background-image:
       repeating-conic-gradient(
-        from 0deg at 0% 0%,
-        hsl(var(--web-line) / 0.14) 0deg,
-        transparent 0.5deg 11.25deg
+        from 0deg at 100% 0%,
+        hsl(var(--accent) / 0.28) 0deg,
+        transparent 0.4deg 6deg
       ),
-      radial-gradient(circle at 0% 0%, transparent 0, transparent 18%, hsl(var(--web-line) / 0.12) 18.3%, transparent 18.6%),
-      radial-gradient(circle at 0% 0%, transparent 0, transparent 38%, hsl(var(--web-line) / 0.1) 38.3%, transparent 38.6%),
-      radial-gradient(circle at 0% 0%, transparent 0, transparent 62%, hsl(var(--web-line) / 0.08) 62.3%, transparent 62.6%),
-      radial-gradient(circle at 0% 0%, transparent 0, transparent 90%, hsl(var(--web-line) / 0.06) 90.3%, transparent 90.6%);
+      radial-gradient(circle at 100% 0%, transparent 0, transparent 30%, hsl(var(--accent) / 0.22) 30.4%, transparent 31%),
+      radial-gradient(circle at 100% 0%, transparent 0, transparent 52%, hsl(var(--primary) / 0.28) 52.4%, transparent 53%),
+      radial-gradient(circle at 100% 0%, transparent 0, transparent 76%, hsl(var(--accent) / 0.16) 76.4%, transparent 77%);
+    -webkit-mask-image: radial-gradient(circle at 100% 0%, #000 0, #000 78%, transparent 80%);
+    mask-image: radial-gradient(circle at 100% 0%, #000 0, #000 78%, transparent 80%);
   }
 
-  /* Halftone comic dots */
+  /* Fine ember dots over imagery */
   .halftone {
     background-image: radial-gradient(hsl(var(--primary) / 0.35) 1.4px, transparent 1.6px);
     background-size: 10px 10px;
   }
 
   /* ---------- Glows ---------- */
-  .web-glow {
+  .doom-glow {
     box-shadow: 0 0 28px hsl(var(--primary) / 0.4), 0 0 6px hsl(var(--primary) / 0.55);
   }
 
-  .web-glow-sm {
+  .doom-glow-sm {
     box-shadow: 0 0 12px hsl(var(--primary) / 0.35);
   }
 
@@ -195,7 +207,7 @@
     -webkit-text-stroke: 1.5px hsl(var(--primary) / 0.6);
   }
 
-  /* Animated marquee for the "release" ticker */
+  /* Animated marquee for the release ticker */
   .animate-marquee {
     animation: marquee 22s linear infinite;
   }

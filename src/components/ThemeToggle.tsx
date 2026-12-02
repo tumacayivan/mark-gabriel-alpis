@@ -10,7 +10,7 @@ const ThemeToggle = ({ className = "" }: { className?: string }) => {
     <button
       onClick={toggleTheme}
       aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
-      className={`relative inline-flex h-9 w-16 items-center rounded-full border border-primary/40 bg-secondary/60 px-1 transition-colors hover:border-primary web-glow-sm ${className}`}
+      className={`relative inline-flex h-9 w-16 items-center rounded-full border border-primary/40 bg-secondary/60 px-1 transition-colors hover:border-primary doom-glow-sm ${className}`}
     >
       <motion.span
         layout

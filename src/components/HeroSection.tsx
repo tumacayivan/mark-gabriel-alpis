@@ -2,10 +2,9 @@ import { motion } from "framer-motion";
 import profilePicture from "@/assets/profile-picture.jpg";
 
 const roles = [
+  "AI Content Creator",
   "Video Editor",
-  "Graphic Designer",
-  "Web Designer",
-  "Virtual Assistant",
+  "UGC & DTC Ads",
 ];
 
 const RESUME_URL = "https://drive.google.com/file/d/1J0NBl72uBn_0_FpV1PHobqvbyNLnjdjv/view";
@@ -25,25 +24,25 @@ const HeroSection = () => {
           alt="Mark Gabriel Alpis"
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
-        {/* Cinematic red/blue duotone wash */}
+        {/* Emerald/gold forge-light wash */}
         <div className="absolute inset-0 bg-gradient-to-tr from-primary/25 via-transparent to-accent/25 mix-blend-overlay" />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent lg:bg-gradient-to-r" />
-        {/* Halftone comic texture over the image edge */}
+        {/* Fine ember texture over the image edge */}
         <div className="pointer-events-none absolute inset-0 halftone opacity-20 mix-blend-soft-light" />
       </motion.div>
 
       {/* Right column — information */}
-      <div className="relative z-10 flex flex-col justify-center px-6 sm:px-10 lg:px-16 py-12 web-bg">
-        {/* Corner spider-web overlay */}
-        <div className="pointer-events-none absolute top-0 right-0 w-72 h-72 web-corner opacity-70 [transform:scaleX(-1)]" />
+      <div className="relative z-10 flex flex-col justify-center px-6 sm:px-10 lg:px-16 py-12 forge-bg">
+        {/* Etched arcane-ring overlay */}
+        <div className="pointer-events-none absolute top-0 right-0 w-72 h-72 forge-corner opacity-70" />
 
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.15 }}
-          className="text-primary font-body text-xs md:text-sm tracking-[0.4em] uppercase mb-4 font-bold"
+          className="text-accent font-regal text-xs md:text-sm tracking-[0.4em] uppercase mb-4 font-bold"
         >
-          ✦ The Portfolio Of ✦
+          ◆ The Portfolio Of ◆
         </motion.p>
 
         <motion.h1
@@ -70,7 +69,7 @@ const HeroSection = () => {
                 {role}
               </span>
               {i < roles.length - 1 && (
-                <span className="text-primary text-lg leading-none">✦</span>
+                <span className="text-accent text-base leading-none">◆</span>
               )}
             </span>
           ))}
@@ -82,9 +81,9 @@ const HeroSection = () => {
           transition={{ duration: 0.6, delay: 0.5 }}
           className="text-muted-foreground font-body text-base md:text-lg max-w-xl mb-10 leading-relaxed"
         >
-          Creative and detail-oriented professional delivering visually compelling
-          and engaging digital content. Experienced in producing high-quality videos,
-          impactful graphics, and user-friendly websites.
+          Specializing in AI E-commerce Content, DTC Advertising, and UGC-Style Video
+          Ads for Meta &amp; TikTok. Creating engaging, conversion-focused creatives that
+          help e-commerce brands showcase products, capture attention, and drive sales.
         </motion.p>
 
         <motion.div
@@ -95,7 +94,7 @@ const HeroSection = () => {
         >
           <a
             href="#portfolio"
-            className="px-8 py-4 bg-primary text-primary-foreground font-hero text-lg tracking-widest uppercase rounded hover:bg-primary/90 transition-all text-center web-glow hover:scale-[1.03]"
+            className="px-8 py-4 bg-primary text-primary-foreground font-hero text-lg tracking-widest uppercase rounded hover:bg-primary/90 transition-all text-center doom-glow hover:scale-[1.03]"
           >
             View Portfolio
           </a>
@@ -122,18 +121,19 @@ const HeroSection = () => {
           {[0, 1].map((dup) => (
             <div key={dup} className="flex items-center gap-8 pr-8" aria-hidden={dup === 1}>
               {[
-                "VIDEO EDITING",
-                "GRAPHIC DESIGN",
-                "WEB DESIGN",
                 "AI CONTENT",
-                "SCRIPTWRITING",
-                "VIRTUAL ASSISTANT",
+                "VIDEO EDITING",
+                "UGC ADS",
+                "DTC ADVERTISING",
+                "META & TIKTOK",
+                "AI DRAMA",
+                "GRAPHIC DESIGN",
               ].map((item) => (
                 <span key={item} className="flex items-center gap-8">
                   <span className="font-hero text-sm tracking-[0.25em] uppercase text-primary">
                     {item}
                   </span>
-                  <span className="text-primary/60">✦</span>
+                  <span className="text-accent/70">◆</span>
                 </span>
               ))}
             </div>
